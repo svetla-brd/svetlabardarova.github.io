@@ -108,15 +108,6 @@ def emphasize(text, words):
 def render_dashboard_ui(m):
     hero = page_asset(m.get("hero") or "")
     about = emphasize(m.get("about") or "", m.get("emphasis") or [])
-    arrow = (
-        '<svg viewBox="0 0 16 16" aria-hidden="true">'
-        '<path d="M3.5 3v6.2a2.8 2.8 0 0 0 2.8 2.8H12"/>'
-        '<path d="M9.8 9.6 12.5 12l-2.7 2.4"/>'
-        "</svg>"
-    )
-    features = "".join(
-        f"<li>{arrow}<span>{esc(item)}</span></li>" for item in (m.get("features") or [])
-    )
     records = m.get("records") or {}
     action = m.get("action") or {}
 
@@ -133,15 +124,12 @@ def render_dashboard_ui(m):
         f'<div class="c-ui-about">'
         f'<div class="c-ui-about-head">'
         f'<h3>{esc(m.get("label") or "(A) Dashboard")}</h3>'
-        f'<h3>{esc(m.get("aboutTitle") or "About")}</h3>'
         f"</div>"
+        f'<div class="c-ui-about-row">'
         f'<p class="c-ui-about-body">{about}</p>'
         f"</div>"
-        f'<div class="dash-stage">'
-        f'<div class="dash-features">'
-        f'<h4>{esc(m.get("featuresTitle") or "Dashboard")}</h4>'
-        f"<ul>{features}</ul>"
         f"</div>"
+        f'<div class="dash-stage">'
         f'<figure class="dash-records">'
         f'<div class="dash-stack">'
         f'<div class="dash-scroll-scene" data-dash-scroll>'
@@ -174,7 +162,7 @@ def render_dashboard_ui(m):
 
 def render_onboarding_ui(m):
     hero = page_asset(m.get("hero") or "")
-    about = m.get("about") or ""
+    about = emphasize(m.get("about") or "", m.get("emphasis") or [])
     phones = []
     dots = []
     phone_list = m.get("phones") or []
@@ -203,9 +191,8 @@ def render_onboarding_ui(m):
         f'<div class="c-ui-about">'
         f'<div class="c-ui-about-head">'
         f'<h3>{esc(m.get("label") or "(A) Onboarding")}</h3>'
-        f'<h3>{esc(m.get("aboutTitle") or "About")}</h3>'
         f"</div>"
-        f'<p class="c-ui-about-body">{esc(about)}</p>'
+        f'<p class="c-ui-about-body">{about}</p>'
         f"</div>"
         f'<div class="c-ui-carousel" data-start="{start_i}">'
         f'<div class="c-ui-phones-viewport">'
@@ -456,7 +443,6 @@ def render_case_body(p, projects):
     toc_items.append({"id": "more", "label": "More"})
     toc = (
         '<aside class="c-toc" aria-label="Case navigation">'
-        '<a class="c-toc-back" href="../">← Back</a>'
         '<nav class="c-toc-nav" aria-label="Case study sections">'
         '<span class="c-toc-tick" aria-hidden="true"></span>'
         + "".join(
@@ -464,6 +450,12 @@ def render_case_body(p, projects):
             for it in toc_items
         )
         + "</nav></aside>"
+    )
+    back_svg = (
+        '<svg viewBox="0 0 24 14" aria-hidden="true" focusable="false">'
+        '<path d="M8 1 1 7l7 6" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"/>'
+        '<path d="M2 7h21" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round"/>'
+        "</svg>"
     )
     hero_meta = p.get("meta") or [
         {"label": "Year", "value": p.get("year", "")},
@@ -506,10 +498,13 @@ def render_case_body(p, projects):
         '<div class="work-head"><span>More work</span><a href="../">All work</a></div>'
         f'<div class="grid">{"".join(card(x) for x in more)}</div></section>'
     )
-    return (
-        f'<div class="c-shell">{toc}<div class="c-main">'
-        f'<a class="back" href="../">← Back</a>{hero}{body}{gallery}{more_html}</div></div>'
-    )
+    return {
+        "shell": (
+            f'<div class="c-shell">{toc}<div class="c-main">'
+            f'<a class="back" href="../">← Back</a>{hero}{body}{gallery}{more_html}</div></div>'
+        ),
+        "back_svg": back_svg,
+    }
 
 
 def render_page(p, projects, socials: str) -> str:
@@ -517,6 +512,7 @@ def render_page(p, projects, socials: str) -> str:
     desc = p.get("desc") or p.get("headline") or p["name"]
     og_image = abs_url(p.get("cover") or "")
     og_url = f'{SITE_ORIGIN}/{p["slug"]}/'
+    rendered = render_case_body(p, projects)
     return f"""<!DOCTYPE html>
 <html lang="en">
 <head>
@@ -535,13 +531,11 @@ def render_page(p, projects, socials: str) -> str:
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Inter+Tight:wght@400;500&display=swap" rel="stylesheet">
 <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/lenis@1.3.11/dist/lenis.css">
-<link rel="stylesheet" href="../site.css?v=about-space-1">
+<link rel="stylesheet" href="../site.css?v=hero-m640">
 </head>
 <body class="case-open">
 <nav class="case-nav" id="case-nav" aria-label="Case study">
-  <a class="home case-nav-blend" href="../" aria-label="Home">
-    <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 10.5 12 3l9 7.5"/><path d="M5 9.5V20h5v-6h4v6h5V9.5"/></svg>
-  </a>
+  <a class="case-nav-back case-nav-blend" href="../" aria-label="Back">{rendered["back_svg"]}</a>
   <div class="case-nav-end">
     <button type="button" class="case-nav-toggle" aria-expanded="false" aria-controls="case-nav-panel" aria-label="Open menu">
       <span class="case-nav-toggle-bars" aria-hidden="true"></span>
@@ -553,10 +547,10 @@ def render_page(p, projects, socials: str) -> str:
   </div>
 </nav>
 <article id="case">
-{render_case_body(p, projects)}
+{rendered["shell"]}
 </article>
 <script src="https://cdn.jsdelivr.net/npm/lenis@1.3.11/dist/lenis.min.js"></script>
-<script src="../case-enhance.js?v=about-space-1"></script>
+<script src="../case-enhance.js?v=dash-about-1"></script>
 </body>
 </html>
 """

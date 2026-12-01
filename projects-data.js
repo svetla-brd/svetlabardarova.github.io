@@ -338,6 +338,7 @@ window.PROJECTS = [
             "label": "(A) Onboarding",
             "aboutTitle": "About",
             "about": "Our forms app onboarding process ensures a quick and secure setup by offering sign-in options via Google, Microsoft, or email. This streamlined approach allows users to immediately access a personalized Dashboard for creating, customizing, and managing forms. As a result, we achieved faster user adoption rates and higher overall satisfaction.",
+            "emphasis": ["Google", "Microsoft", "email", "Dashboard", "faster user adoption rates", "higher overall satisfaction"],
             "phones": [
               {"src": "assets/nuklai-forms/ob-splash.png?v=5", "caption": "Splash"},
               {"src": "assets/nuklai-forms/ob-get-started.png?v=6", "caption": "Welcome"},
@@ -349,14 +350,12 @@ window.PROJECTS = [
           },
           {
             "ui": "dashboard",
-            "hero": "assets/nuklai-forms/dash-hero.png",
+            "hero": "assets/nuklai-forms/dash-hero.png?v=hero-2",
             "heroAlt": "Phone on a teal folio showing the forms dashboard, beside an open earbud case",
             "label": "(A) Dashboard",
             "aboutTitle": "About",
             "about": "The Dashboard serves as a central hub for managing forms efficiently. It can be used to access Templates for quick starts, review Recents, and refine Drafts. Forms that are Requiring Action can be tracked easily, and frequently used designs are conveniently stored in Favourites. For creating new forms, the Create New Form button provides a seamless starting point.",
             "emphasis": ["Templates", "Recents", "Drafts", "Requiring Action", "Favourites", "Create New Form"],
-            "featuresTitle": "Dashboard",
-            "features": ["Templates", "Records", "Charts", "Recurring Action", "Favourites", "Create new form"],
             "records": {
               "frame": "assets/nuklai-forms/dash-records-frame.png?v=parts-1",
               "head": "assets/nuklai-forms/dash-records-head.png?v=parts-1",
@@ -367,7 +366,7 @@ window.PROJECTS = [
               "sub": "/ Records"
             },
             "action": {
-              "phone": "assets/nuklai-forms/dash-action.png",
+              "phone": "assets/nuklai-forms/dash-action.png?v=action-2",
               "alt": "Dashboard requiring action tab, with a pending publishing notice",
               "label": "Dashboard",
               "sub": "/ Recurring action"

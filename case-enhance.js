@@ -43,6 +43,26 @@
     else if (mq.addListener) mq.addListener(onMq);
   })();
 
+  // ≤1099: park chapter TOC inside the sticky case-nav (one chrome row)
+  (function placeCaseToc() {
+    var toc = document.querySelector(".c-toc");
+    var chrome = document.getElementById("case-nav");
+    var shell = document.querySelector(".c-shell");
+    var end = chrome && chrome.querySelector(".case-nav-end");
+    if (!toc || !chrome || !shell || !end) return;
+    var mq = window.matchMedia("(max-width: 1099px)");
+    function sync() {
+      if (mq.matches) {
+        if (toc.parentElement !== chrome) chrome.insertBefore(toc, end);
+      } else if (toc.parentElement !== shell) {
+        shell.insertBefore(toc, shell.firstChild);
+      }
+    }
+    sync();
+    if (mq.addEventListener) mq.addEventListener("change", sync);
+    else if (mq.addListener) mq.addListener(sync);
+  })();
+
   var caseRoot = document.getElementById("case");
   if (!caseRoot) return;
 
@@ -107,8 +127,12 @@
     }
   }
 
+  function getTocNav() {
+    return document.querySelector(".c-toc-nav");
+  }
+
   function setTocActive(id) {
-    var nav = caseRoot.querySelector(".c-toc-nav");
+    var nav = getTocNav();
     if (!nav) return;
     var buttons = nav.querySelectorAll("button");
     var tick = nav.querySelector(".c-toc-tick");
@@ -118,8 +142,19 @@
       btn.classList.toggle("is-active", on);
       if (on) active = btn;
     });
-    if (tick && active) {
+    if (tick && active && window.matchMedia("(min-width: 1100px)").matches) {
       tick.style.transform = "translateY(" + (active.offsetTop + 2) + "px)";
+    }
+    if (active && window.matchMedia("(max-width: 1099px)").matches) {
+      try {
+        active.scrollIntoView({
+          inline: "center",
+          block: "nearest",
+          behavior: "smooth",
+        });
+      } catch (err) {
+        active.scrollIntoView(false);
+      }
     }
   }
 
@@ -128,7 +163,7 @@
       caseSpy.disconnect();
       caseSpy = null;
     }
-    var nav = caseRoot.querySelector(".c-toc-nav");
+    var nav = getTocNav();
     if (!nav) return;
     var buttons = Array.prototype.slice.call(
       nav.querySelectorAll("button[data-target]")
@@ -645,9 +680,8 @@
       var list = pin.querySelector(".dash-scroll-list");
       var phoneH = metrics.phoneH;
       var travel = metrics.travel;
-      // Dead-center in the viewport
+      // Vertically center while pinned; keep the layout’s horizontal center
       var top = Math.max(0, (window.innerHeight - phoneH) / 2);
-      var left = Math.max(0, (window.innerWidth - metrics.width) / 2);
 
       var clipEl = pin.querySelector(".dash-scroll-clip");
 
@@ -679,6 +713,7 @@
       }
 
       var rect = scene.getBoundingClientRect();
+      var left = rect.left;
 
       // Still above the pin point — reset
       if (travel <= 0 || rect.top > top) {
