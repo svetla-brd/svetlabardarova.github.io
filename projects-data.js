@@ -374,8 +374,40 @@ window.PROJECTS = [
             "createLabel": "Create new form",
             "note": "Users should publish their forms before receiving submissions, as they are initially stored as drafts in app.nukl.ai. Forms must be published within 14 days, after which the draft will be deleted. However, users can still access their drafts in the \"Drafts\" section after this period."
           },
-          {"src": "assets/nuklai-forms/hi-extra3.png"},
-          {"src": "assets/nuklai-forms/hi-extra4.png"}
+          {
+            "ui": "create",
+            "hero": "assets/nuklai-forms/create-hero.png?v=create-1",
+            "heroAlt": "Three phones showing the create-form flow, including the campaign calendar",
+            "label": "(B) Create Form",
+            "about": [
+              "The Create New Form process is streamlined into 3 easy steps to guide users through form creation. In the first step, users can choose from a variety of pre-built templates, providing a quick starting point for their form. Next, they will define the form name and description, giving the form clear identification and context. This step ensures users can customize their form based on their specific needs.",
+              "In the final step, users are asked to set the campaign period, which can be specified with start and end dates or left undefined if flexibility is needed. All these settings can be updated later through the Edit Form option, providing further customization at any time. This 3-step onboarding flow ensures a smooth and adaptable experience from start to finish."
+            ],
+            "emphasis": ["3 easy steps", "templates", "name and description", "campaign period", "Edit Form"],
+            "phones": [
+              {"src": "assets/nuklai-forms/create-phone-1.png?v=create-1", "caption": "Create form / Name"},
+              {"src": "assets/nuklai-forms/create-phone-2.png?v=create-1", "caption": "Create form / Name required"},
+              {"src": "assets/nuklai-forms/create-phone-3.png?v=create-1", "caption": "Create form / Campaign period"},
+              {"src": "assets/nuklai-forms/create-phone-4.png?v=create-1", "caption": "Campaign period / Calendar"}
+            ]
+          },
+          {
+            "ui": "edit",
+            "hero": "assets/nuklai-forms/edit-hero.png?v=edit-2",
+            "heroAlt": "Hand holding a phone showing the edit form screen for a car sales survey",
+            "label": "(C) Edit Form",
+            "about": [
+              "The Edit Form flow offers users multiple entry points, whether starting from a template, scratch, an open draft, or an already created form. The process is organized into three intuitive tabs that help users manage and refine their form seamlessly.",
+              "The Create tab allows users to add and edit questions, offering flexibility in form design. In the Schema tab, users can define dataset fields based on the questions in their form. We recommend shortening each question to 1-3 keywords to ensure a clear and legible field name for data collection. Finally, the Results tab displays key metrics, including the number of responses, times opened, times filled out, and dropout rate, giving users valuable insights into their form performance."
+            ],
+            "emphasis": ["Edit Form", "template", "scratch", "an open draft", "already created form", "Create tab", "Schema tab", "1-3 keywords", "Results tab"],
+            "phones": [
+              {"src": "assets/nuklai-forms/edit-phone-1.png?v=edit-1", "caption": "Edit form / Logo and name"},
+              {"src": "assets/nuklai-forms/edit-phone-2.png?v=edit-1", "caption": "Edit form / Add question"},
+              {"src": "assets/nuklai-forms/edit-phone-3.png?v=edit-1", "caption": "Edit form / Question name"},
+              {"src": "assets/nuklai-forms/edit-phone-4.png?v=edit-1", "caption": "Edit form / Add options"}
+            ]
+          }
         ]
       },
       {

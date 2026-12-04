@@ -161,8 +161,18 @@ def render_dashboard_ui(m):
 
 
 def render_onboarding_ui(m):
+    kind = m.get("ui") or "onboarding"
+    show_cls = {
+        "onboarding": "is-onboarding",
+        "edit": "is-edit",
+    }.get(kind, "is-create")
     hero = page_asset(m.get("hero") or "")
-    about = emphasize(m.get("about") or "", m.get("emphasis") or [])
+    words = m.get("emphasis") or []
+    raw_about = m.get("about") or ""
+    paras = raw_about if isinstance(raw_about, list) else [raw_about]
+    about = "".join(
+        f'<p class="c-ui-about-body">{emphasize(p, words)}</p>' for p in paras if p
+    )
     phones = []
     dots = []
     phone_list = m.get("phones") or []
@@ -185,21 +195,39 @@ def render_onboarding_ui(m):
             f'data-index="{i}" aria-label="{esc(cap or f"Screen {i + 1}")}"></button>'
         )
     start_cap = (phone_list[start_i].get("caption") if phone_list else "") or ""
-    return (
-        f'<div class="c-ui-show is-onboarding">'
-        f'<div class="c-ui-hero"><img src="{esc(hero)}" alt="" loading="eager" decoding="async"></div>'
+    label_fallback = {
+        "onboarding": "(A) Onboarding",
+        "edit": "(C) Edit Form",
+    }.get(kind, "(B) Create Form")
+    nav_label = {
+        "onboarding": "Onboarding screens",
+        "edit": "Edit form screens",
+    }.get(kind, "Create form screens")
+    hero_html = (
+        f'<div class="c-ui-hero"><img src="{esc(hero)}" alt="{esc(m.get("heroAlt") or "")}" loading="eager" decoding="async"></div>'
+    )
+    about_html = (
         f'<div class="c-ui-about">'
         f'<div class="c-ui-about-head">'
-        f'<h3>{esc(m.get("label") or "(A) Onboarding")}</h3>'
+        f'<h3>{esc(m.get("label") or label_fallback)}</h3>'
         f"</div>"
-        f'<p class="c-ui-about-body">{about}</p>'
+        f"{about}"
         f"</div>"
+    )
+    # Edit form opens like the source photo: description beside the image
+    if kind == "edit":
+        head = f'<div class="c-ui-split-head">{about_html}{hero_html}</div>'
+    else:
+        head = hero_html + about_html
+    return (
+        f'<div class="c-ui-show {show_cls}">'
+        f"{head}"
         f'<div class="c-ui-carousel" data-start="{start_i}">'
         f'<div class="c-ui-phones-viewport">'
         f'<div class="c-ui-phones">{"".join(phones)}</div>'
         f"</div>"
         f'<p class="c-ui-slide-title" aria-live="polite">{esc(start_cap)}</p>'
-        f'<div class="c-ui-carousel-nav" aria-label="Onboarding screens">'
+        f'<div class="c-ui-carousel-nav" aria-label="{esc(nav_label)}">'
         f'<button type="button" class="c-ui-arrow c-ui-prev" aria-label="Previous screen">'
         f'<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M15 5 8 12l7 7"/></svg>'
         f"</button>"
@@ -268,7 +296,7 @@ def render_media(items, cols=None):
         cls += " cols-3"
     bits = []
     for m in items:
-        if isinstance(m, dict) and m.get("ui") == "onboarding":
+        if isinstance(m, dict) and m.get("ui") in ("onboarding", "create", "edit"):
             bits.append(render_onboarding_ui(m))
             continue
         if isinstance(m, dict) and m.get("ui") == "dashboard":
@@ -531,7 +559,7 @@ def render_page(p, projects, socials: str) -> str:
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Inter+Tight:wght@400;500&display=swap" rel="stylesheet">
 <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/lenis@1.3.11/dist/lenis.css">
-<link rel="stylesheet" href="../site.css?v=hero-m640">
+<link rel="stylesheet" href="../site.css?v=edit-split">
 </head>
 <body class="case-open">
 <nav class="case-nav" id="case-nav" aria-label="Case study">
@@ -550,7 +578,7 @@ def render_page(p, projects, socials: str) -> str:
 {rendered["shell"]}
 </article>
 <script src="https://cdn.jsdelivr.net/npm/lenis@1.3.11/dist/lenis.min.js"></script>
-<script src="../case-enhance.js?v=dash-about-1"></script>
+<script src="../case-enhance.js?v=edit-ui"></script>
 </body>
 </html>
 """

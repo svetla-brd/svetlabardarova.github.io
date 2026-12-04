@@ -732,6 +732,49 @@ body.case-open #case .c-section.is-reveal.is-in{
   padding-bottom:clamp(20px,3vw,36px);
   /* Keep full corner radius from .c-ui-show */
 }
+/* Create form and edit form: same composition as onboarding, on the page background */
+#case .c-ui-show.is-create,
+#case .c-ui-show.is-edit{
+  margin-bottom:clamp(12px,2vw,28px);
+  background:transparent;
+  color:#1c1c1c;
+}
+.c-ui-show.is-create .c-ui-hero,
+.c-ui-show.is-edit .c-ui-hero{
+  border-radius:14px;
+  background:transparent;
+}
+.c-ui-show.is-create .c-ui-about-head,
+.c-ui-show.is-edit .c-ui-about-head{
+  border-bottom-color:rgba(0,0,0,.16);
+}
+.c-ui-show.is-create .c-ui-about-body,
+.c-ui-show.is-edit .c-ui-about-body{
+  color:rgba(28,28,28,.72);
+}
+.c-ui-show.is-create .c-ui-about-body strong,
+.c-ui-show.is-edit .c-ui-about-body strong{
+  color:#141414;
+  font-weight:500;
+}
+.c-ui-show.is-create .c-phone-cap,
+.c-ui-show.is-edit .c-phone-cap{color:var(--mute)}
+/* Edit form head: description and image, each half, as in the source photo */
+.c-ui-split-head{
+  display:grid;
+  grid-template-columns:1fr 1fr;
+  gap:clamp(20px,3vw,40px);
+  align-items:start;
+}
+.c-ui-split-head .c-ui-about-body{
+  max-width:none;
+}
+.c-ui-split-head .c-ui-hero{
+  margin:0;
+}
+@media (max-width:860px){
+  .c-ui-split-head{grid-template-columns:1fr}
+}
 #wireframes .c-ui-carousel{gap:12px}
 #wireframes .c-phone-cap{color:var(--mute)}
 #wireframes .c-figcap{
@@ -739,6 +782,17 @@ body.case-open #case .c-section.is-reveal.is-in{
   box-sizing:border-box;
 }
 @media (max-width:640px){
+  .c-ui-show.is-create .c-ui-slide-title,
+  .c-ui-show.is-edit .c-ui-slide-title{color:var(--mute)}
+  .c-ui-show.is-create .c-ui-arrow,
+  .c-ui-show.is-edit .c-ui-arrow{
+    border-color:rgba(0,0,0,.22);
+    color:#111;
+  }
+  .c-ui-show.is-create .c-ui-dot,
+  .c-ui-show.is-edit .c-ui-dot{background:rgba(0,0,0,.22)}
+  .c-ui-show.is-create .c-ui-dot.is-active,
+  .c-ui-show.is-edit .c-ui-dot.is-active{background:#111; width:18px}
   #wireframes .c-ui-slide-title{color:var(--mute)}
   #wireframes .c-ui-arrow{
     border-color:rgba(0,0,0,.22);

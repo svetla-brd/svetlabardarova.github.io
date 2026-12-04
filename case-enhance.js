@@ -510,7 +510,7 @@
 
     // Mark slide sections for CSS scroll-snap (no forced scroll hijack)
     caseRoot
-      .querySelectorAll(".c-wf-group, .c-ui-show.is-onboarding")
+      .querySelectorAll(".c-wf-group, .c-ui-show.is-onboarding, .c-ui-show.is-create, .c-ui-show.is-edit")
       .forEach(function (u) {
         u.classList.add("is-carousel-snap");
       });
