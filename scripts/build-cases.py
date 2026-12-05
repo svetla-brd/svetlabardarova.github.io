@@ -165,6 +165,7 @@ def render_onboarding_ui(m):
     show_cls = {
         "onboarding": "is-onboarding",
         "edit": "is-edit",
+        "schema": "is-schema",
     }.get(kind, "is-create")
     hero = page_asset(m.get("hero") or "")
     words = m.get("emphasis") or []
@@ -198,10 +199,12 @@ def render_onboarding_ui(m):
     label_fallback = {
         "onboarding": "(A) Onboarding",
         "edit": "(C) Edit Form",
+        "schema": "(D) Edit Schema",
     }.get(kind, "(B) Create Form")
     nav_label = {
         "onboarding": "Onboarding screens",
         "edit": "Edit form screens",
+        "schema": "Edit schema screens",
     }.get(kind, "Create form screens")
     hero_html = (
         f'<div class="c-ui-hero"><img src="{esc(hero)}" alt="{esc(m.get("heroAlt") or "")}" loading="eager" decoding="async"></div>'
@@ -296,7 +299,7 @@ def render_media(items, cols=None):
         cls += " cols-3"
     bits = []
     for m in items:
-        if isinstance(m, dict) and m.get("ui") in ("onboarding", "create", "edit"):
+        if isinstance(m, dict) and m.get("ui") in ("onboarding", "create", "edit", "schema"):
             bits.append(render_onboarding_ui(m))
             continue
         if isinstance(m, dict) and m.get("ui") == "dashboard":
@@ -559,7 +562,7 @@ def render_page(p, projects, socials: str) -> str:
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Inter+Tight:wght@400;500&display=swap" rel="stylesheet">
 <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/lenis@1.3.11/dist/lenis.css">
-<link rel="stylesheet" href="../site.css?v=edit-split">
+<link rel="stylesheet" href="../site.css?v=cap-line">
 </head>
 <body class="case-open">
 <nav class="case-nav" id="case-nav" aria-label="Case study">
@@ -578,7 +581,7 @@ def render_page(p, projects, socials: str) -> str:
 {rendered["shell"]}
 </article>
 <script src="https://cdn.jsdelivr.net/npm/lenis@1.3.11/dist/lenis.min.js"></script>
-<script src="../case-enhance.js?v=edit-ui"></script>
+<script src="../case-enhance.js?v=insight-follow"></script>
 </body>
 </html>
 """

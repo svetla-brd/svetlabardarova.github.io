@@ -328,7 +328,7 @@ window.PROJECTS = [
         "kicker": "08 · Final design",
         "title": "High-fidelity screens",
         "body": [
-          "The three core flows as shipped: onboarding, creating a form and editing a form."
+          "The shipped flows: onboarding, creating a form, editing a form, and naming schema fields."
         ],
         "media": [
           {"src": "assets/nuklai-forms/hi-edit.png", "caption": "Edit form: flexible view for returning users."},
@@ -383,17 +383,18 @@ window.PROJECTS = [
               "The Create New Form process is streamlined into 3 easy steps to guide users through form creation. In the first step, users can choose from a variety of pre-built templates, providing a quick starting point for their form. Next, they will define the form name and description, giving the form clear identification and context. This step ensures users can customize their form based on their specific needs.",
               "In the final step, users are asked to set the campaign period, which can be specified with start and end dates or left undefined if flexibility is needed. All these settings can be updated later through the Edit Form option, providing further customization at any time. This 3-step onboarding flow ensures a smooth and adaptable experience from start to finish."
             ],
-            "emphasis": ["3 easy steps", "templates", "name and description", "campaign period", "Edit Form"],
+            "emphasis": ["Create New Form", "3 easy steps", "templates", "name and description", "campaign period", "Edit Form"],
             "phones": [
-              {"src": "assets/nuklai-forms/create-phone-1.png?v=create-1", "caption": "Create form / Name"},
-              {"src": "assets/nuklai-forms/create-phone-2.png?v=create-1", "caption": "Create form / Name required"},
-              {"src": "assets/nuklai-forms/create-phone-3.png?v=create-1", "caption": "Create form / Campaign period"},
-              {"src": "assets/nuklai-forms/create-phone-4.png?v=create-1", "caption": "Campaign period / Calendar"}
+              {"src": "assets/nuklai-forms/create-phone-1.png?v=screens-6", "caption": "Recents"},
+              {"src": "assets/nuklai-forms/create-phone-6.png?v=screens-6", "caption": "Name and Description"},
+              {"src": "assets/nuklai-forms/create-phone-2.png?v=screens-6", "caption": "Error message"},
+              {"src": "assets/nuklai-forms/create-phone-3.png?v=screens-6", "caption": "Campaign Period"},
+              {"src": "assets/nuklai-forms/create-phone-5.png?v=screens-6", "caption": "Calendar"}
             ]
           },
           {
             "ui": "edit",
-            "hero": "assets/nuklai-forms/edit-hero.png?v=edit-2",
+            "hero": "assets/nuklai-forms/edit-hero.png?v=edit-3",
             "heroAlt": "Hand holding a phone showing the edit form screen for a car sales survey",
             "label": "(C) Edit Form",
             "about": [
@@ -402,10 +403,22 @@ window.PROJECTS = [
             ],
             "emphasis": ["Edit Form", "template", "scratch", "an open draft", "already created form", "Create tab", "Schema tab", "1-3 keywords", "Results tab"],
             "phones": [
-              {"src": "assets/nuklai-forms/edit-phone-1.png?v=edit-1", "caption": "Edit form / Logo and name"},
-              {"src": "assets/nuklai-forms/edit-phone-2.png?v=edit-1", "caption": "Edit form / Add question"},
-              {"src": "assets/nuklai-forms/edit-phone-3.png?v=edit-1", "caption": "Edit form / Question name"},
-              {"src": "assets/nuklai-forms/edit-phone-4.png?v=edit-1", "caption": "Edit form / Add options"}
+              {"src": "assets/nuklai-forms/edit-phone-3.png?v=screens-9", "caption": "Logo, name and description"},
+              {"src": "assets/nuklai-forms/edit-phone-4.png?v=screens-9", "caption": "Edit question name"},
+              {"src": "assets/nuklai-forms/edit-phone-1.png?v=screens-9", "caption": "Edit and add options"},
+              {"src": "assets/nuklai-forms/edit-phone-2.png?v=screens-9", "caption": "Edit and add options"}
+            ]
+          },
+          {
+            "ui": "schema",
+            "hero": "assets/nuklai-forms/schema-hero.png?v=schema-1",
+            "heroAlt": "Phone wrapped in cable, showing the schema field-name screen",
+            "label": "(D) Edit Schema",
+            "about": "In the Schema tab, users must assign a field name to each question, which serves as a unique identifier for the data stored in the dataset. The field name should be a concise, informative description using 1 to 3 words that clearly reflect the purpose of the data. This name can only be set once and cannot be edited after the form is published, so it's essential to choose a name that accurately represents the data and will remain useful for future reporting or analysis.",
+            "emphasis": ["Schema tab", "field name", "unique identifier", "1 to 3 words", "set once"],
+            "phones": [
+              {"src": "assets/nuklai-forms/schema-phone-2.png?v=schema-4", "caption": "Preview"},
+              {"src": "assets/nuklai-forms/schema-phone-1.png?v=schema-3", "caption": "Field name"}
             ]
           }
         ]

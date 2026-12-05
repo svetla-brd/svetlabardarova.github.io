@@ -510,7 +510,7 @@
 
     // Mark slide sections for CSS scroll-snap (no forced scroll hijack)
     caseRoot
-      .querySelectorAll(".c-wf-group, .c-ui-show.is-onboarding, .c-ui-show.is-create, .c-ui-show.is-edit")
+      .querySelectorAll(".c-wf-group, .c-ui-show.is-onboarding, .c-ui-show.is-create, .c-ui-show.is-edit, .c-ui-show.is-schema")
       .forEach(function (u) {
         u.classList.add("is-carousel-snap");
       });
@@ -766,5 +766,142 @@
       window.addEventListener("scroll", update, { passive: true });
     }
     update();
+  })();
+
+  (function stackInsights() {
+    var insights = document.querySelector(".c-insights");
+    var rows = insights
+      ? Array.prototype.slice.call(insights.querySelectorAll(".c-insight-row"))
+      : [];
+    if (!insights || rows.length < 2) return;
+    var reduce = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+    var research = insights.closest("section");
+    var above = null;
+    if (research && !reduce) {
+      above = research.querySelector(".c-insight-above");
+      if (!above) {
+        above = document.createElement("div");
+        above.className = "c-insight-above";
+        research.insertBefore(above, research.firstChild);
+      }
+      while (above.nextSibling && above.nextSibling !== insights) {
+        above.appendChild(above.nextSibling);
+      }
+    }
+
+    var peek = 12;
+    var metrics = null;
+    var below = null;
+    if (!reduce) {
+      var main = document.querySelector(".c-main");
+      below = document.querySelector(".c-insight-below");
+      if (!below && main) {
+        below = document.createElement("div");
+        below.className = "c-insight-below";
+        if (research && research.nextSibling) main.insertBefore(below, research.nextSibling);
+        else if (main) main.appendChild(below);
+      }
+      if (below) {
+        while (insights.nextSibling) below.insertBefore(insights.nextSibling, below.firstChild);
+        while (below.nextSibling) below.appendChild(below.nextSibling);
+      }
+    }
+
+    function docTop(el) {
+      return el.getBoundingClientRect().top + window.scrollY;
+    }
+
+    function measure() {
+      rows.forEach(function (row) {
+        row.style.minHeight = "";
+        row.style.transform = "";
+      });
+      if (above) above.style.transform = "";
+      if (below) below.style.transform = "";
+      var max = 0;
+      rows.forEach(function (row) {
+        max = Math.max(max, row.getBoundingClientRect().height);
+      });
+      var cardH = Math.ceil(max);
+      rows.forEach(function (row) {
+        row.style.minHeight = cardH + "px";
+      });
+      if (reduce) {
+        metrics = null;
+        return;
+      }
+      var chromeVar = getComputedStyle(document.body).getPropertyValue("--case-chrome-h");
+      var chrome = chromeVar ? parseFloat(chromeVar) || 0 : 0;
+      var first = docTop(rows[0]);
+      var centerTop = Math.max(chrome + 12, (window.innerHeight - cardH) / 2);
+      var tops = rows.map(docTop);
+      var travel = 0;
+      for (var i = 1; i < rows.length; i++) {
+        travel += Math.max(1, tops[i] - first - i * peek);
+      }
+      var hold = Math.round(window.innerHeight * 0.22);
+      metrics = {
+        cardH: cardH,
+        centerTop: centerTop,
+        travel: travel,
+        hold: hold,
+        lockStart: first - centerTop,
+        release: first - centerTop + travel + hold,
+        tops: tops,
+        belowTop: below ? docTop(below) : 0
+      };
+    }
+
+    function update() {
+      if (!metrics) return;
+      var y = window.scrollY;
+      var lock = metrics.lockStart;
+      var release = metrics.release;
+      if (y <= lock) {
+        if (above) above.style.transform = "";
+        if (below) below.style.transform = "";
+        rows.forEach(function (row) {
+          row.style.transform = "";
+        });
+        return;
+      }
+      var frozen = Math.min(y, release) - lock;
+      if (above) above.style.transform = "translate3d(0," + frozen + "px,0)";
+      var anchor = Math.min(y, release);
+      var scrolled = Math.min(Math.max(y - lock, 0), metrics.travel);
+      var seg = metrics.travel / (rows.length - 1);
+      var screens = [];
+      rows.forEach(function (row, i) {
+        var end = metrics.centerTop + i * peek;
+        var screen = end;
+        if (i > 0) {
+          var step = metrics.tops[i] - metrics.tops[i - 1];
+          var follow = screens[i - 1] + step;
+          var local = (scrolled - (i - 1) * seg) / seg;
+          var p = Math.min(1, Math.max(0, local));
+          screen = follow + (end - follow) * p;
+        }
+        screens.push(screen);
+        row.style.transform = "translate3d(0," + (screen - metrics.tops[i] + anchor) + "px,0)";
+      });
+      if (below) {
+        var rest = metrics.belowTop - (metrics.tops[metrics.tops.length - 1] + metrics.cardH);
+        var belowScreen = screens[screens.length - 1] + metrics.cardH + rest;
+        below.style.transform = "translate3d(0," + (belowScreen - metrics.belowTop + anchor) + "px,0)";
+      }
+    }
+
+    measure();
+    update();
+    requestAnimationFrame(function () {
+      measure();
+      update();
+    });
+    window.addEventListener("resize", function () {
+      measure();
+      update();
+    });
+    if (lenis && typeof lenis.on === "function") lenis.on("scroll", update);
+    else window.addEventListener("scroll", update, { passive: true });
   })();
 })();

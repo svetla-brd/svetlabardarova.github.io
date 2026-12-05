@@ -287,21 +287,23 @@ body.case-open .case-nav{
   from{opacity:0; transform:translateY(18px)}
   to{opacity:1; transform:none}
 }
+@keyframes case-fade{
+  from{opacity:0}
+  to{opacity:1}
+}
 body.case-open .case-nav .socials{
   animation:case-enter .65s cubic-bezier(.22,1,.36,1) both;
 }
 body.case-open #case{
-  animation:case-enter .8s cubic-bezier(.22,1,.36,1) .06s both;
+  animation:case-fade .8s cubic-bezier(.22,1,.36,1) .06s both;
 }
 /* Scroll reveals for sections below the first */
 body.case-open #case .c-section.is-reveal{
   opacity:0;
-  transform:translateY(16px);
-  transition:opacity .7s cubic-bezier(.22,1,.36,1), transform .7s cubic-bezier(.22,1,.36,1);
+  transition:opacity .7s cubic-bezier(.22,1,.36,1);
 }
 body.case-open #case .c-section.is-reveal.is-in{
   opacity:1;
-  transform:none;
 }
 
 #case{padding:clamp(48px,7vw,80px) var(--gutter) 64px; box-sizing:border-box}
@@ -509,23 +511,31 @@ body.case-open #case .c-section.is-reveal.is-in{
 }
 .c-table th{color:var(--mute); font-weight:500; width:50%}
 .c-table td + td,.c-table th + th{padding-left:20px}
+.c-insight-below{position:relative; z-index:1}
 .c-insights{
   --insight:#8a6d12;
   --decision:#1a6b4a;
   margin:36px 0 0;
   display:grid;
   gap:14px;
+  position:relative;
+  z-index:3;
 }
 .c-insight-row{
   display:grid;
   grid-template-columns:1fr auto 1fr;
   gap:clamp(12px,2vw,18px);
-  align-items:start;
+  align-items:center;
   padding:clamp(16px,2vw,22px);
   border:1px solid #d8d8d8;
   border-radius:14px;
-  background:transparent;
+  background:#fff;
+  position:relative;
+  z-index:1;
 }
+.c-insight-row:nth-child(2){z-index:2}
+.c-insight-row:nth-child(3){z-index:3}
+.c-insight-row:nth-child(4){z-index:4}
 .c-insight-block{
   display:grid;
   gap:10px;
@@ -734,31 +744,37 @@ body.case-open #case .c-section.is-reveal.is-in{
 }
 /* Create form and edit form: same composition as onboarding, on the page background */
 #case .c-ui-show.is-create,
-#case .c-ui-show.is-edit{
+#case .c-ui-show.is-edit,
+#case .c-ui-show.is-schema{
   margin-bottom:clamp(12px,2vw,28px);
   background:transparent;
   color:#1c1c1c;
 }
 .c-ui-show.is-create .c-ui-hero,
-.c-ui-show.is-edit .c-ui-hero{
+.c-ui-show.is-edit .c-ui-hero,
+.c-ui-show.is-schema .c-ui-hero{
   border-radius:14px;
   background:transparent;
 }
 .c-ui-show.is-create .c-ui-about-head,
-.c-ui-show.is-edit .c-ui-about-head{
+.c-ui-show.is-edit .c-ui-about-head,
+.c-ui-show.is-schema .c-ui-about-head{
   border-bottom-color:rgba(0,0,0,.16);
 }
 .c-ui-show.is-create .c-ui-about-body,
-.c-ui-show.is-edit .c-ui-about-body{
+.c-ui-show.is-edit .c-ui-about-body,
+.c-ui-show.is-schema .c-ui-about-body{
   color:rgba(28,28,28,.72);
 }
 .c-ui-show.is-create .c-ui-about-body strong,
-.c-ui-show.is-edit .c-ui-about-body strong{
+.c-ui-show.is-edit .c-ui-about-body strong,
+.c-ui-show.is-schema .c-ui-about-body strong{
   color:#141414;
   font-weight:500;
 }
 .c-ui-show.is-create .c-phone-cap,
-.c-ui-show.is-edit .c-phone-cap{color:var(--mute)}
+.c-ui-show.is-edit .c-phone-cap,
+.c-ui-show.is-schema .c-phone-cap{color:var(--mute)}
 /* Edit form head: description and image, each half, as in the source photo */
 .c-ui-split-head{
   display:grid;
@@ -783,16 +799,20 @@ body.case-open #case .c-section.is-reveal.is-in{
 }
 @media (max-width:640px){
   .c-ui-show.is-create .c-ui-slide-title,
-  .c-ui-show.is-edit .c-ui-slide-title{color:var(--mute)}
+  .c-ui-show.is-edit .c-ui-slide-title,
+  .c-ui-show.is-schema .c-ui-slide-title{color:var(--mute)}
   .c-ui-show.is-create .c-ui-arrow,
-  .c-ui-show.is-edit .c-ui-arrow{
+  .c-ui-show.is-edit .c-ui-arrow,
+  .c-ui-show.is-schema .c-ui-arrow{
     border-color:rgba(0,0,0,.22);
     color:#111;
   }
   .c-ui-show.is-create .c-ui-dot,
-  .c-ui-show.is-edit .c-ui-dot{background:rgba(0,0,0,.22)}
+  .c-ui-show.is-edit .c-ui-dot,
+  .c-ui-show.is-schema .c-ui-dot{background:rgba(0,0,0,.22)}
   .c-ui-show.is-create .c-ui-dot.is-active,
-  .c-ui-show.is-edit .c-ui-dot.is-active{background:#111; width:18px}
+  .c-ui-show.is-edit .c-ui-dot.is-active,
+  .c-ui-show.is-schema .c-ui-dot.is-active{background:#111; width:18px}
   #wireframes .c-ui-slide-title{color:var(--mute)}
   #wireframes .c-ui-arrow{
     border-color:rgba(0,0,0,.22);
@@ -885,14 +905,15 @@ body.case-open #case .c-section.is-reveal.is-in{
   display:flex;
   flex-wrap:wrap;
   gap:clamp(16px,2vw,24px);
-  align-items:flex-start;
+  align-items:stretch;
   justify-content:center;
 }
 .c-phone{
   margin:0;
-  display:grid;
+  display:flex;
+  flex-direction:column;
+  align-items:center;
   gap:10px;
-  justify-items:center;
   flex:0 0 var(--phone-w);
   width:var(--phone-w);
 }
@@ -905,10 +926,12 @@ body.case-open #case .c-section.is-reveal.is-in{
   display:block;
 }
 .c-phone-cap{
-  margin:0;
+  margin:auto 0 0;
   color:rgba(255,255,255,.55);
   font-size:12px;
+  line-height:1.2;
   text-align:center;
+  white-space:nowrap;
 }
 .c-ui-slide-title{display:none}
 .c-ui-carousel-nav{display:none}
@@ -941,7 +964,9 @@ body.case-open #case .c-section.is-reveal.is-in{
     color:rgba(255,255,255,.7);
     font-size:13px;
     letter-spacing:.02em;
+    line-height:1.2;
     min-height:1.2em;
+    white-space:nowrap;
   }
   .c-phone-cap{display:none}
   .c-ui-phones-viewport{
