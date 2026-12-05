@@ -403,10 +403,10 @@ window.PROJECTS = [
             ],
             "emphasis": ["Edit Form", "template", "scratch", "an open draft", "already created form", "Create tab", "Schema tab", "1-3 keywords", "Results tab"],
             "phones": [
-              {"src": "assets/nuklai-forms/edit-phone-3.png?v=screens-9", "caption": "Logo, name and description"},
-              {"src": "assets/nuklai-forms/edit-phone-4.png?v=screens-9", "caption": "Edit question name"},
-              {"src": "assets/nuklai-forms/edit-phone-1.png?v=screens-9", "caption": "Edit and add options"},
-              {"src": "assets/nuklai-forms/edit-phone-2.png?v=screens-9", "caption": "Edit and add options"}
+              {"src": "assets/nuklai-forms/edit-phone-3.png?v=screens-10", "caption": "Logo, name and description"},
+              {"src": "assets/nuklai-forms/edit-phone-2.png?v=screens-10", "caption": "Add new question"},
+              {"src": "assets/nuklai-forms/edit-phone-4.png?v=screens-10", "caption": "Edit question name"},
+              {"src": "assets/nuklai-forms/edit-phone-1.png?v=screens-10", "caption": "Edit and add options"}
             ]
           },
           {
